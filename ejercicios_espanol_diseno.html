@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a83232">
+  <title>Ejercicios de Español</title>
+  <style>
+    :root {
+      --red: #a83232;
+      --red-dark: #7f2428;
+      --gold: #f2bd4b;
+      --cream: #fffaf0;
+      --ink: #292b2d;
+      --muted: #6d6962;
+      --paper: #ffffff;
+      --line: #eadfcf;
+      --green: #38745b;
+      --shadow: 0 12px 30px rgba(65, 39, 23, .09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(242,189,75,.18) 0 2px, transparent 3px),
+        radial-gradient(circle at 92% 30%, rgba(168,50,50,.10) 0 2px, transparent 3px),
+        var(--cream);
+      background-size: 34px 34px, 42px 42px, auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 58px 20px 52px;
+      text-align: center;
+      color: white;
+      background: linear-gradient(125deg, var(--red-dark), var(--red) 62%, #c34a37);
+      border-bottom: 7px solid var(--gold);
+    }
+
+    .hero::before, .hero::after {
+      content: "✦";
+      position: absolute;
+      color: rgba(255,255,255,.17);
+      font-size: 110px;
+      line-height: 1;
+    }
+    .hero::before { left: 7%; top: 8px; transform: rotate(-15deg); }
+    .hero::after { right: 8%; bottom: -20px; transform: rotate(18deg); }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 850px; margin: auto; }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #ffe4a3;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      line-height: 1.1;
+    }
+    .hero p:last-child { margin: 14px 0 0; color: #fff2df; font-size: 1.05rem; }
+
+    main { width: min(900px, calc(100% - 32px)); margin: 34px auto 70px; }
+    .exercise {
+      position: relative;
+      margin: 0 0 22px;
+      padding: 26px clamp(18px, 4vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .exercise::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 24px; right: 24px;
+      height: 4px;
+      border-radius: 0 0 5px 5px;
+      background: linear-gradient(90deg, var(--red) 0 34%, var(--gold) 34% 67%, var(--green) 67%);
+    }
+    h2 {
+      margin: 3px 0 15px;
+      color: var(--red-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.12rem, 2.8vw, 1.38rem);
+      line-height: 1.35;
+    }
+    p { margin: 10px 0; }
+    ul { list-style: none; padding: 0; margin: 12px 0 0; }
+    li { margin: 12px 0; }
+
+    input[type="text"] {
+      max-width: 100%;
+      padding: 5px 8px;
+      color: var(--ink);
+      font: inherit;
+      border: 0;
+      border-bottom: 2px solid #d6c6b0;
+      border-radius: 4px 4px 0 0;
+      background: #fffaf3;
+      outline: none;
+      transition: border-color .2s, background .2s;
+    }
+    input[type="text"]:focus {
+      border-bottom-color: var(--red);
+      background: #fff3dc;
+    }
+    input[type="radio"] { accent-color: var(--red); }
+    .options label {
+      display: block;
+      width: fit-content;
+      margin: 8px 0;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .options label:hover { background: #fff4df; }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 120px;
+      margin-top: 13px;
+      padding: 13px 15px;
+      color: var(--ink);
+      font: inherit;
+      border: 1px solid #ddcfbd;
+      border-radius: 12px;
+      background: #fffdf9;
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(168,50,50,.10); }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 16px 0;
+      border: 5px solid white;
+      border-radius: 13px;
+      box-shadow: 0 5px 18px rgba(0,0,0,.12);
+    }
+    .footer {
+      padding: 24px 16px;
+      color: #f9ead6;
+      text-align: center;
+      background: #572b2b;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 560px) {
+      .hero { padding: 44px 18px 40px; }
+      main { width: min(100% - 22px, 900px); margin-top: 20px; }
+      .exercise { padding: 23px 17px; margin-bottom: 16px; }
+      .exercise::before { left: 17px; right: 17px; }
+      input[type="text"] { font-size: .95rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">¡Bienvenidos!</p>
+      <h1>Ejercicios de Español</h1>
+      <p>Un poco de práctica, un poco de cultura y mucho español.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="exercise">
+      <h2>1) Vamos a hablar un poco en español, ¿vale?</h2>
+      <p>2) Describe, ¿qué ves en la imagen?</p>
+      <!-- Reemplazar "ruta_de_la_imagen.jpg" con la ruta correcta de la imagen adjunta -->
+      <img src="ruta_de_la_imagen.jpg" alt="Escena en el supermercado">
+      <textarea rows="5" placeholder="Escribe tu descripción aquí..."></textarea>
+    </section>
+
+    <section class="exercise">
+      <h2>Nombre las formas adecuadas del Pretérito Indefinido:</h2>
+      <p>Oruga Álvaro: ¡Hola, Isa! ¿Qué tal? ¿Qué <input type="text" size="10"> (hacer) ayer?</p>
+      <p>Oruga Isabel: ¡Hola, Álvaro! Bien, bien, nada especial, <input type="text" size="10"> (estar) en casa.</p>
+    </section>
+
+    <section class="exercise">
+      <h2>¿Cómo se dice en español?</h2>
+      <ul>
+        <li>карандаш: <input type="text" size="20"></li>
+        <li>хирург: <input type="text" size="20"></li>
+        <li>оценка: <input type="text" size="20"></li>
+        <li>горло: <input type="text" size="20"></li>
+      </ul>
+    </section>
+
+    <section class="exercise">
+      <h2>Traduzca del ruso al español:</h2>
+      <ul>
+        <li>они знали: <input type="text" size="30"></li>
+        <li>ты был: <input type="text" size="30"></li>
+        <li>вы просыпались: <input type="text" size="30"></li>
+      </ul>
+    </section>
+
+    <section class="exercise">
+      <h2>Complete las frases con el verbo gustar y el pronombre correspondiente:</h2>
+      <p>A los peces <input type="text" size="5"> <input type="text" size="10"> el pienso.</p>
+      <p>Al gato Gustavo <input type="text" size="5"> <input type="text" size="10"> los peces.</p>
+    </section>
+
+    <section class="exercise">
+      <h2>Abre los paréntesis, poniendo los verbos en Pretérito Perfecto:</h2>
+      <p>Hoy el canario Ernesto <input type="text" size="15"> (despertarse) a las 5 de la mañana, <input type="text" size="15"> (cantar) una canción y <input type="text" size="15"> (ver) su programa favorito "En el mundo de los animales".</p>
+    </section>
+
+    <section class="exercise">
+      <h2>Escuche la audición y conteste a las preguntas:</h2>
+      <p><strong>1. Manolo García es de:</strong></p>
+      <div class="options">
+        <label><input type="radio" name="pregunta1" value="a"> a) Cataluña</label>
+        <label><input type="radio" name="pregunta1" value="b"> b) Barcelona</label>
+        <label><input type="radio" name="pregunta1" value="c"> c) Sevilla</label>
+      </div>
+
+      <p><strong>2. Sergio es el hermano de Elena:</strong></p>
+      <div class="options">
+        <label><input type="radio" name="pregunta2" value="verdadero"> a) verdadero</label>
+        <label><input type="radio" name="pregunta2" value="falso"> b) falso</label>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">¡Sigue practicando! · Poco a poco, se llega lejos.</footer>
+</body>
+</html>
